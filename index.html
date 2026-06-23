@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookshelf App</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+<header>
+  <h1>📚 Bookshelf App</h1>
+  <p>Place to trace your books</p>
+</header>
+
+<main>
+  <!-- Form Tambah Buku -->
+  <section>
+    <h2>Tambah Buku</h2>
+    <form id="bookForm" data-testid="bookForm">
+      <div>
+        <label for="bookFormTitle">Judul</label>
+        <input id="bookFormTitle" type="text" required data-testid="bookFormTitleInput" placeholder="Contoh: Dodo si Burung" />
+      </div>
+      <div>
+        <label for="bookFormAuthor">Penulis</label>
+        <input id="bookFormAuthor" type="text" required data-testid="bookFormAuthorInput" placeholder="Nama Penulis" />
+      </div>
+      <div>
+        <label for="bookFormYear">Tahun</label>
+        <input id="bookFormYear" type="number" required data-testid="bookFormYearInput" placeholder="2024" />
+      </div>
+      <div class="checkbox-group">
+        <input id="bookFormIsComplete" type="checkbox" data-testid="bookFormIsCompleteCheckbox" />
+        <label for="bookFormIsComplete">Selesai dibaca</label>
+      </div>
+      <button id="bookFormSubmit" type="submit" data-testid="bookFormSubmitButton">
+        Masukkan Buku: <span id="dynamicStatusLabel">Belum selesai</span>
+      </button>
+    </form>
+  </section>
+
+  <!-- Fitur Pencarian -->
+  <section>
+    <h2>Cari Buku</h2>
+    <div class="demo-note">
+      💡 Pencarian tidak membedakan huruf besar/kecil. Ketik judul buku seperti "harry potter" atau "HARRY POTTER" hasilnya sama.
+    </div>
+    <form id="searchBookForm" data-testid="searchBookForm">
+      <div class="search-flex">
+        <div class="input-group">
+          <label for="searchBookTitle">Cari berdasarkan judul</label>
+          <input id="searchBookTitle" type="text" data-testid="searchBookFormTitleInput" placeholder="Ketik judul..." />
+        </div>
+        <div class="search-actions">
+          <button type="submit" data-testid="searchBookFormSubmitButton">Cari</button>
+          <button type="button" id="showAllBtn" class="btn-show-all">Lihat Semua</button>
+          <button type="button" id="resetSearchBtn" class="btn-reset">Reset</button>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <!-- Rak Belum Selesai Dibaca -->
+  <section>
+    <h2>Belum selesai dibaca <span id="incompleteCount" class="info-badge">0</span></h2>
+    <div id="incompleteBookList" data-testid="incompleteBookList"></div>
+  </section>
+
+  <!-- Rak Selesai Dibaca -->
+  <section>
+    <h2>Selesai dibaca <span id="completeCount" class="info-badge">0</span></h2>
+    <div id="completeBookList" data-testid="completeBookList"></div>
+  </section>
+</main>
+<footer>
+  <small>Nabila Rohmatul Aulia © 2026 Bookshelf App</small>
+</footer>
+</body>
+</html>
